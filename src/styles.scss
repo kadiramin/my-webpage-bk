@@ -1,0 +1,191 @@
+@use "sass:color";
+@use "global" as *;
+@use "colors" as *;
+@use "banner" as *;
+@use "header" as *;
+@use "articles" as *;
+@use "preamble" as *;
+@use "hero" as *;
+@use "footer" as *;
+@use "typography" as *;
+@use "profile-intro" as *;
+@use "intro" as *;
+//@use "music" as *;
+
+$line-height: 1.5em;
+
+$amount: 10%;
+
+$grid-container: 940px;
+
+/*---------- COLORS ----------*/
+
+$color: #333333;
+$color-bg: #e8ecf0;
+
+$color-link: $color-link;
+
+/*---------- GENERAL ----------*/
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+html {
+    font-size: 62.5%;
+}
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    color: #333;
+    background: $color-background url("../public/images/bg.png") no-repeat 50%
+        350px;
+}
+
+a {
+    text-decoration: none;
+    color: #a28351;
+    position: relative;
+    transition: all 0.25s linear;
+    -moz-transition: all 0.25s linear;
+    -webkit-transition: all 0.25s linear;
+    -o-transition: all 0.25s linear;
+}
+
+img {
+    display: block;
+    margin: 0 10px 10px 0;
+    max-width: 100%;
+}
+
+a img {
+    border: none;
+}
+
+i {
+    font-style: normal;
+}
+b {
+    font-weight: normal;
+}
+
+abbr,
+abbr[title],
+acronym {
+    font-size: 75%;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+}
+
+code {
+    font:
+        1.4rem/1 Consolas,
+        "Courier New",
+        Courier,
+        monospace;
+    color: #999;
+}
+
+sub,
+sup {
+    line-height: 0;
+}
+
+::selection {
+    background: #d5d9dc;
+    color: #333;
+}
+::-moz-selection {
+    background: #d5d9dc;
+    color: #333;
+}
+
+article {
+    display: block;
+}
+
+h2 {
+    font-size: 2em;
+    line-height: 1.25em;
+    margin: 0 0 0.25em 0;
+}
+
+h3 {
+    font-size: 1.5em;
+    line-height: 1.33em;
+    margin: 0 0 0.33em 0;
+}
+
+h4 {
+    font-size: 1em;
+    line-height: 1.5em;
+    margin: 0 0 0.5em 0;
+}
+
+p {
+    margin: 0 0 0.5em 0;
+}
+
+/*---------- UTILITIES ----------*/
+
+.clearfix {
+    *zoom: 1;
+
+    &:before,
+    &:after {
+        content: " ";
+        display: table;
+    }
+
+    &:after {
+        clear: both;
+    }
+}
+
+/*---------- GRID ----------*/
+
+.container {
+    @extend .clearfix;
+    margin: 0 auto;
+    width: $grid-container;
+}
+
+/*---------- HEADER ----------*/
+
+.header {
+    padding: 1em 0;
+}
+
+/*---------- MAIN ----------*/
+
+.main {
+    margin-top: 3em;
+}
+
+/*---------- NAVIGATIONS ----------*/
+
+/*---------- POSTS ----------*/
+
+.post {
+    margin-bottom: 2em;
+}
+
+/*---------- BANNER ----------*/
+
+.banner {
+    height: 22em;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.banner-text {
+    color: $color-accent;
+    font-size: 1.25em;
+    left: 0;
+    position: absolute;
+    top: 75%;
+    text-align: center;
+    text-shadow: 0 0px 2px rgba(0, 0, 0, 0.5);
+    width: 100%;
+}

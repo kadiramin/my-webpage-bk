@@ -1,0 +1,23 @@
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100vw;
+    max-width: 750px;
+    margin: 0 auto 80px;
+    background-color: transparent;
+}
+img.hero {
+    width: 100%;
+    margin-bottom: 50px;
+    margin-top: 0;
+    border-radius: 50px;
+}
+
+hr {
+    border-style: none;
+    border-bottom: 1px solid #d5d9dc;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}

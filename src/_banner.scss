@@ -1,0 +1,133 @@
+@use "sass:color";
+@use "colors" as *;
+
+[role="banner"] {
+    background-color: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 50vh;
+    width: 100%;
+    text-align: center;
+    font-family: "Roboto", sans-serif;
+    overflow: hidden;
+
+    opacity: 0;
+    animation-name: SLOW;
+    animation-duration: 1s;
+    animation-timing-function: ease-in-out;
+    animation-delay: 0.5s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: 1;
+
+    h1 {
+        line-height: 1.2;
+        font-size: 4.2rem;
+
+        @media (max-width: 768px) {
+            font-size: 3rem;
+        }
+
+        margin: 0;
+    }
+
+    span {
+        position: relative;
+        display: block;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        will-change: transform;
+        white-space: pre;
+        line-height: 1;
+
+        &::after {
+            content: attr(data-title);
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-attachment: fixed;
+            background-size: cover;
+            color: transparent;
+            pointer-events: none;
+        }
+
+        &::before {
+            content: attr(data-title);
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            color: rgba(24, 46, 79, 0.15); // Softened for better legibility
+            mix-blend-mode: multiply;
+            pointer-events: none;
+        }
+
+        &:nth-child(1)::after {
+            background-image: linear-gradient(58deg, #a28351 0%, #182e4f 100%);
+        }
+
+        &:nth-child(2)::after {
+            background-image: linear-gradient(
+                58deg,
+                #d5d9dc 0%,
+                #e8ecf0 40.8%,
+                #182e4f 67.2%,
+                #182e4f 79.7%
+            );
+        }
+
+        &:nth-child(3)::after {
+            background-image: linear-gradient(
+                58deg,
+                #d5d9dc 0%,
+                #a28351 11.2%,
+                #182e4f 24.4%,
+                #182e4f 42%
+            );
+        }
+    }
+
+    h2 {
+        margin-top: 1rem;
+        color: #182e4f;
+        font-weight: 300;
+    }
+}
+@keyframes animate-lazy {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* animation: animate-lazy 30s ease infinite; */
+header.intro[role="banner"] {
+    opacity: 0;
+    animation-name: animate-lazy;
+    animation-duration: 1s;
+    animation-timing-function: ease-in-out;
+    animation-delay: 0.5s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: 1;
+}
+.design-selection,
+.design-archives {
+    opacity: 0;
+    animation-name: animate-lazy;
+    animation-duration: 1s;
+    animation-timing-function: ease-in-out;
+    animation-delay: 1s;
+    animation-fill-mode: forwards;
+    animation-iteration-count: 1;
+}
